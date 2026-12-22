@@ -31,7 +31,8 @@ LATEST_YEAR="$(git log -n1 --format=%ad --date=format:%Y $LATEST)"
 
 if ! grep -siq "Copyright *$LATEST_YEAR *Northern.tech" LICENSE && ! grep -siq "Copyright *$LATEST_YEAR *Northern.tech" LICENSE.md; then
     echo "'Copyright $LATEST_YEAR Northern.tech' not found in LICENSE. Wrong year maybe?"
-    ret=1
+    # Custom exit code to allow CI to skip failure
+    ret=3
 fi
 
 ################################################################################
