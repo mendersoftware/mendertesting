@@ -79,6 +79,9 @@ test:check-license:
   script:
     # Check licenses
     - $SCRIPT_PATH/check_license.sh
+  # Allow an outdated copyright year to fail
+  allow_failure:
+    exit_codes: 3
 
 test:check-license:golang:
   extends: .qa-common-default-retry
