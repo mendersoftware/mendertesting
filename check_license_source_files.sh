@@ -176,7 +176,7 @@ EOF
         lic_type="Open Source"
     fi
 
-    added_year=$(git log --follow --format=%ad --date=format:%Y --diff-filter=A -- "$file" | sort -n | tail -n 1)
+    added_year=$(git log --follow --format=%ad --date=format:%Y -- "$file" | tail -n 1)
 
     orig_file="${file}"
     file=$(strip_hashbang "${file}")
